@@ -1,0 +1,53 @@
+name: AGMirror2
+options:
+  bundleIdPrefix: com.filmybro
+  deploymentTarget:
+    iOS: "16.0"
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    MARKETING_VERSION: "3.0.0"
+    CURRENT_PROJECT_VERSION: "30"
+targets:
+  AGMirror2:
+    type: application
+    platform: iOS
+    sources: [ScreenShare, Shared]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.filmybro.agmirror2
+        GENERATE_INFOPLIST_FILE: NO
+    info:
+      path: ScreenShare/Info.plist
+      properties:
+        CFBundleDisplayName: AG Mirror 2
+        UILaunchScreen: {}
+        UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationPortrait
+          - UIInterfaceOrientationLandscapeLeft
+          - UIInterfaceOrientationLandscapeRight
+        NSLocalNetworkUsageDescription: AG Mirror 2 discovers your Windows PC and syncs toggles two-way over the local network.
+        NSMicrophoneUsageDescription: Optional microphone streaming to your PC alongside screen mirroring.
+        NSBonjourServices: [_screenshare._tcp]
+    dependencies:
+      - target: BroadcastExt
+        embed: true
+  BroadcastExt:
+    type: app-extension
+    platform: iOS
+    sources: [BroadcastExt, Shared]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.filmybro.agmirror2.broadcast
+        GENERATE_INFOPLIST_FILE: NO
+    info:
+      path: BroadcastExt/Info.plist
+      properties:
+        CFBundleDisplayName: AG Mirror 2
+        NSLocalNetworkUsageDescription: AG Mirror 2 streams your screen and audio to your Windows PC.
+        NSMicrophoneUsageDescription: Optional microphone streaming to your PC alongside screen mirroring.
+        NSBonjourServices: [_screenshare._tcp]
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.broadcast-services-upload
+          NSExtensionPrincipalClass: $(PRODUCT_MODULE_NAME).SampleHandler
+          RPBroadcastProcessMode: RPBroadcastProcessModeSampleBuffer

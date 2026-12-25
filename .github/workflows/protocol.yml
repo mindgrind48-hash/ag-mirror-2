@@ -1,0 +1,10 @@
+name: protocol
+on:
+  pull_request:
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: cmake -S protocol -B build && cmake --build build --config Release
+      - run: ./build/Release/test_protocol.exe
